@@ -7,6 +7,9 @@ package first.robot;
 
 import org.wpilib.framework.OpModeRobot;
 
+import com.ctre.phoenix6.CANBus;
+import com.ctre.phoenix6.hardware.TalonFX;
+
 /**
  * The methods in this class are called automatically as described in the OpModeRobot documentation.
  * OpMode classes anywhere in the package (or sub-packages) where this class is located are
@@ -15,7 +18,10 @@ import org.wpilib.framework.OpModeRobot;
  * project.
  */
 public class Robot extends OpModeRobot {
-
+private final TalonFX leftLeader = new TalonFX(0, new CANBus(CANPort.CAN_50));
+private final TalonFX leftFollower = new TalonFX(1, new CANBus(CANPort.CAN_S0));
+private final TalonFX rightLeader = new TalonFX(2, new CANBus(CANPort.CAN_S0));
+private final TalonFX rightFollower = new TalonFX(3, new CANBus(CANPort.CAN_S0));
   /**
    * This function is run when the robot is first started up and should be used for any
    * initialization code.
